@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -55,6 +56,41 @@ export default function LoginPage() {
     }
   }
 
+  async function handlePasswordRecovery() {
+    setError("");
+    setMessage("");
+
+    if (!email.trim()) {
+      setError("أدخل بريدك الإلكتروني أولاً.");
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const supabase = createClient();
+
+      const { error } = await supabase.auth.resetPasswordForEmail(
+        email.trim(),
+        {
+          redirectTo: `${window.location.origin}/reset-password`,
+        }
+      );
+
+      if (error) throw error;
+
+      setMessage(
+        "إذا كان البريد مسجلاً لدينا، فستصلك رسالة لاستعادة كلمة المرور. تحقق من بريدك."
+      );
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "تعذر إرسال رابط الاستعادة."
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
     <main className="flex min-h-screen items-center justify-center bg-slate-100 px-5 py-12">
       <div className="w-full max-w-md rounded-3xl bg-white p-8 shadow-xl">
@@ -106,6 +142,17 @@ export default function LoginPage() {
               className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-lime-500"
               dir="ltr"
             />
+
+            {!isSignup && (
+              <button
+                type="button"
+                onClick={handlePasswordRecovery}
+                disabled={loading}
+                className="mt-3 text-sm font-bold text-lime-700 disabled:opacity-50"
+              >
+                نسيت كلمة المرور؟
+              </button>
+            )}
           </div>
 
           {error && (
