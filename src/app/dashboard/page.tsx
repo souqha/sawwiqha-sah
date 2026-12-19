@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -163,9 +164,13 @@ export default function DashboardPage() {
                 </p>
 
                 <button
-                  onClick={() =>
-                    alert("سنجهز لوحة العمل الخاصة بهذه المساحة في المرحلة القادمة.")
-                  }
+                  onClick={() => {
+                    if (workspace.workspace_type === "dealership") {
+                      window.location.href = `/dashboard/workspace/${workspace.id}`;
+                    } else {
+                      alert("لوحة المسوق قيد التجهيز.");
+                    }
+                  }}
                   className="mt-7 w-full rounded-xl bg-slate-900 py-4 font-bold text-white hover:bg-slate-800"
                 >
                   دخول مساحة العمل
