@@ -80,6 +80,12 @@ export default function DealershipDashboard() {
     router.replace("/login");
   }
 
+  function goToAddVehicle() {
+    router.push(
+      `/dashboard/workspace/${params.workspaceId}/vehicles/new`
+    );
+  }
+
   if (loading) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-slate-50">
@@ -169,6 +175,13 @@ export default function DealershipDashboard() {
             أدِر سيارات معرضك، ونظّم إعلاناتك، وتعاون مع المسوقين
             من مساحة عمل واحدة.
           </p>
+
+          <button
+            onClick={goToAddVehicle}
+            className="mt-7 rounded-xl bg-lime-400 px-7 py-4 font-black text-slate-900 transition hover:bg-lime-300"
+          >
+            + إضافة سيارة جديدة
+          </button>
         </div>
 
         <section className="mt-10">
@@ -229,9 +242,18 @@ export default function DealershipDashboard() {
                   {section.description}
                 </p>
 
-                <p className="mt-5 text-xs font-bold text-lime-700">
-                  القسم قيد التجهيز
-                </p>
+                {section.title === "سيارات المعرض" ? (
+                  <button
+                    onClick={goToAddVehicle}
+                    className="mt-6 w-full rounded-xl bg-slate-900 py-3 font-bold text-white transition hover:bg-slate-800"
+                  >
+                    + إضافة سيارة
+                  </button>
+                ) : (
+                  <p className="mt-5 text-xs font-bold text-lime-700">
+                    القسم قيد التجهيز
+                  </p>
+                )}
               </div>
             ))}
           </div>
